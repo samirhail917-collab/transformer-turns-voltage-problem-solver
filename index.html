@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer Turns and Voltage Problem Solver</title>
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fdf8e3;color:#3a3312;line-height:1.55}main{max-width:860px;margin:auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #eee0a8;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px #0001}h1{font-size:2.1rem;line-height:1.1}.formula{font-size:1.2rem;font-weight:700;background:#fdf0b8;padding:14px;border-radius:12px}label{display:block;font-weight:650;margin:14px 0 5px}input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d8c67a;border-radius:9px;font-size:1rem}button{background:#9a7b00;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:18px}#out{white-space:pre-wrap;background:#fffdf0;border-left:5px solid #9a7b00;padding:16px;border-radius:10px;margin-top:18px;min-height:80px}details{margin:10px 0}footer{font-size:.92rem;color:#6e6338}</style></head>
+<body><main><h1>Transformer Turns and Voltage Problem Solver</h1>
+<p>For an ideal transformer, the voltage ratio equals the turns ratio. More secondary turns than primary turns means step-up; fewer means step-down.</p>
+<div class="card"><p class="formula">Vs ÷ Vp = Ns ÷ Np</p>
+<label for="mode">What do you want to find?</label><select id="mode"><option value="vs">Secondary voltage Vs</option><option value="vp">Primary voltage Vp</option><option value="ns">Secondary turns Ns</option><option value="np">Primary turns Np</option></select>
+<label for="vp">Primary voltage Vp (V)</label><input id="vp" type="number" step="any" value="230">
+<label for="vs">Secondary voltage Vs (V)</label><input id="vs" type="number" step="any" value="12">
+<label for="np">Primary turns Np</label><input id="np" type="number" step="any" value="1150">
+<label for="ns">Secondary turns Ns</label><input id="ns" type="number" step="any" value="60">
+<button onclick="solve()">Solve with worked steps</button><div id="out" aria-live="polite">Choose the unknown, check the other three values, then solve.</div></div>
+<div class="card"><h2>Step-up or step-down?</h2><p>Compare Ns with Np. If Ns is larger, Vs is larger than Vp (step-up, used for transmission). If Ns is smaller, Vs is smaller (step-down, used for chargers and doorbells).</p>
+<h2>Common mistakes</h2><ul><li>Inverting the ratio: Vs/Vp = Ns/Np, not Np/Ns.</li><li>Swapping primary (input) and secondary (output).</li><li>Expecting a transformer to work on steady direct current; it needs alternating current.</li></ul>
+<h2>Practice</h2>
+<details><summary>1. Vp = 240 V, Np = 1200, Ns = 100. Find Vs.</summary><p>Vs = 240 × 100 ÷ 1200 = 20 V.</p></details>
+<details><summary>2. A step-up transformer has Np = 500 and Ns = 10000. Voltage ratio?</summary><p>10000 ÷ 500 = 20, so Vs is 20 times Vp.</p></details>
+<details><summary>3. Vs = 6 V from Vp = 230 V with Ns = 30. Find Np.</summary><p>Np = 230 × 30 ÷ 6 = 1150 turns.</p></details></div>
+<footer><p>Original single-file study tool by samirhail917-collab, released under the MIT licence. Design feedback is credited in the README; please report unclear steps or errors through this repository's Issues page.</p></footer></main>
+<script>const $=id=>document.getElementById(id);const fmt=x=>Number(x.toFixed(4)).toString();
+function solve(){const mode=$('mode').value;let vp=parseFloat($('vp').value),vs=parseFloat($('vs').value),np=parseFloat($('np').value),ns=parseFloat($('ns').value);let lines=[];
+if(mode==='vs'){if(!(vp>0&&np>0&&ns>0))return show('Enter positive Vp, Np and Ns.');vs=vp*ns/np;
+ lines=[`Step 1: rearrange Vs ÷ Vp = Ns ÷ Np to Vs = Vp × Ns ÷ Np`,`Step 2: Vs = ${fmt(vp)} × ${fmt(ns)} ÷ ${fmt(np)}`,`Answer: Vs = ${fmt(vs)} V.`];}
+else if(mode==='vp'){if(!(vs>0&&np>0&&ns>0))return show('Enter positive Vs, Np and Ns.');vp=vs*np/ns;
+ lines=[`Step 1: rearrange to Vp = Vs × Np ÷ Ns`,`Step 2: Vp = ${fmt(vs)} × ${fmt(np)} ÷ ${fmt(ns)}`,`Answer: Vp = ${fmt(vp)} V.`];}
+else if(mode==='ns'){if(!(vp>0&&vs>0&&np>0))return show('Enter positive Vp, Vs and Np.');ns=np*vs/vp;
+ lines=[`Step 1: rearrange to Ns = Np × Vs ÷ Vp`,`Step 2: Ns = ${fmt(np)} × ${fmt(vs)} ÷ ${fmt(vp)}`,`Answer: Ns = ${fmt(ns)} turns.`];}
+else{if(!(vp>0&&vs>0&&ns>0))return show('Enter positive Vp, Vs and Ns.');np=ns*vp/vs;
+ lines=[`Step 1: rearrange to Np = Ns × Vp ÷ Vs`,`Step 2: Np = ${fmt(ns)} × ${fmt(vp)} ÷ ${fmt(vs)}`,`Answer: Np = ${fmt(np)} turns.`];}
+lines.push(`Type check: Ns (${fmt(ns)}) is ${ns>np?'greater':'smaller'} than Np (${fmt(np)}), so this is step-${ns>np?'up':'down'}.`);
+lines.push(`Ratio check: Vs ÷ Vp = ${fmt(vs/vp)} and Ns ÷ Np = ${fmt(ns/np)}.`);
+show(lines.join('\n'));}
+function show(s){$('out').textContent=s;}
+</script></body></html>
